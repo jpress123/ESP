@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>English · Language exam 2 | Lernsalon</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf5e9;color:#263b39;font:17px/1.5 system-ui,sans-serif}header,main{max-width:900px;margin:auto;padding:22px}header{border-top:10px solid #92d6bd}a{color:#235c53}h1,h2{font-family:Georgia,serif;line-height:1.12}h1{font-size:clamp(36px,7vw,64px);margin:22px 0 8px}nav{display:flex;flex-wrap:wrap;gap:8px}button,input,textarea{font:inherit;border-radius:9px;padding:10px 14px;border:1px solid #758b83}button{background:#fff;cursor:pointer;color:#23473f}button[aria-pressed=true],.primary{background:#234e45;color:white}article{margin:18px 0;padding:clamp(16px,4vw,36px);border-radius:18px;background:white;border:1px solid #d6ddd3}small{font-weight:650;color:#546963}input,textarea{width:100%;margin:12px 0}textarea{min-height:145px}#prompt{font:24px/1.45 Georgia,serif}#feedback{font-weight:600}details{padding:12px;background:#e3f2e9;border-radius:10px;margin-top:14px}button:focus-visible,a:focus-visible{outline:3px solid #b45076}label{display:block}label input[type=checkbox]{width:auto}hr{border:0;border-top:1px solid #ddd}
+</style><header><a href="index.html">← Elias Lernsalon</a><h1>English language lab</h1><p>Language exam 2 · Grammar, weather and expressions with <i>take</i></p><nav id="tabs" aria-label="Practice topics"></nav></header><main><div id="panel"></div></main><script>
+const topics=[
+['Future forms','Grammar Bank 4A · p. 138 and class notes','Use will have + past participle for something completed by a future point. Use will be + verb-ing for an action in progress at a future time, or an arrangement already decided. For negatives, use won’t. In questions, place will before the subject.',`The flight to Geneva takes off at 9.00 and lands at 10.30. At 10.00 they ___ to Geneva. (fly)|will be flying
+I usually save €200 a month. By the end of the year, I ___ €2,400. (save)|will have saved
+Rebecca leaves at 6.30. It takes her an hour to get to work. At 7.00 tomorrow, she ___ to work. (drive)|will be driving
+The meeting starts at 2.00 and finishes at 3.30. Don’t call me at 2.30, because we ___ a meeting. (have)|will be having
+Sam is paying for his car. The last payment is in May. By June, he ___ for his car. (pay)|will have paid
+Their last exam is on 31st May. By the end of May, they ___ their exams. (finish)|will have finished
+She writes a chapter of her novel a week. This week she’s on chapter five. By the end of this week, she ___ five chapters. (write)|will have written
+Sonia is usually at the gym between 6.30 and 7.30. There’s no point phoning Sonia now. It’s 7.00 and she ___ at the gym. (work out)|will be working out
+By 30.10.2027, I ___ schools. (change)|will have changed
+Don’t phone between 7.00 and 8.30, as we ___ dinner then. (have)|will be having
+Laura ___ before dinner, so I’ll leave some food in the oven for her. (not arrive)|won't have arrived
+___ for me when I get off the train? (you / wait)|Will you be waiting`],
+['Conditionals','Grammar Bank 4B · p. 139 and class notes','Zero conditional describes a general truth or repeated result. Use present forms in both clauses. First conditional describes a likely future result. Use a present form after if, then a future form or an imperative in the other clause.',`If you ___ better tomorrow, you should go to the doctor’s.|aren’t feeling|won’t be feeling
+If we’re lucky, we ___ our house by Christmas.|’ll have sold|have sold
+I’ll pay for dinner if I ___ enough money!|have|’ll have
+We’ll ___ ten goals by half-time if we carry on playing like this.|have scored|be scoring
+Don’t call Sophie now. If it’s eight o’clock, she’ll ___ the baby.|be bathing|bath
+If you don’t hurry up, you ___ school on time.|won’t get to|don’t get to
+You can be fined if you ___ a seat belt in your car.|aren’t wearing|won’t be wearing
+If you go out with wet hair, you ___ a cold.|’ll catch|’ll be catching
+My suitcase always ___ lost if I have a connecting flight.|gets|will always get
+I ___ to go to work on Monday if my daughter is still ill.|won’t go|don’t go
+If people are wearing headphones in the street, they often don’t notice other people.|Zero conditional|First conditional
+If the photos are good, I’ll send them to you.|First conditional|Zero conditional`.replace('I ___ to go to work','I ___ to work')],
+['Time clauses','Grammar Bank 4B · p. 139','Use a present form after when, until, as soon as, before or after when referring to the future. Unless means “except if”. In case describes a precaution.',`I’m going to pack my suitcase ___ I go to bed.|before
+Take your phone with you ___ you get lost.|in case
+I’ll be leaving work early tomorrow ___ there’s a last-minute crisis.|unless
+Let’s meet ___ I’m in London next week.|when
+There’s a crisis! Please call me ___ you possibly can.|as soon as
+___ I’m late tomorrow, start the meeting without me.|if
+Lily will have packed some sandwiches ___ we get hungry.|in case
+Dan will be playing football in the park ___ it gets dark. Then he’ll go home.|until
+Lunch is ready now. Then, ___ we’ve eaten, we could go for a walk.|after
+Don’t call the emergency number ___ it’s a real emergency.|unless`],
+['Weather','Vocabulary Bank · p. 156','Recall each weather word from its definition. In the forecast, check which adjective goes with each noun.',`It’s ___ (quite cold).|cool
+It’s ___ (unpleasantly cold).|chilly
+It’s ___ (very cold).|freezing
+It’s ___ (−10°).|below zero
+It’s ___ (pleasant and not cold).|mild
+It’s ___ (a pleasantly high temperature).|warm
+It’s ___ / it’s scorching (unpleasantly hot).|boiling
+It’s ___ (warm and wet but not raining).|humid
+It’s ___ (cold and slightly wet).|damp
+It’s ___ (raining lightly).|drizzling
+There are ___ (raining intermittently).|showers
+It’s ___ (raining a lot).|pouring
+There’s a ___ (a light wind).|breeze
+___ isn’t usually very thick, and often occurs in the mountains or near the sea.|mist
+___ is thicker, and can be found in towns and in the country.|fog
+___ is caused by pollution and usually occurs in big cities.|smog
+A period of unusually hot weather.|heatwave
+A long, usually hot, dry period when there is little or no rain.|drought
+Small balls of ice that fall like rain.|hail
+A flash of very bright light in the sky caused by electricity.|lightning
+The loud noise that you hear during a storm.|thunder
+A snow storm with very strong winds.|blizzard
+When everything becomes covered with water.|flood
+A violent storm with very strong winds.|hurricane
+The season when it rains a lot in southern Asia.|monsoon
+Very cold, with ___ winds.|strong
+Strong winds and ___ rain.|heavy
+There will also be ___ fog in the hills and near the coast.|thick
+Driving will be dangerous as the roads will be ___.|icy
+The south of England and the Midlands will have ___ skies.|clear
+It will be ___ and sunny.|bright
+The weather will be ___, with some showers.|changeable
+Some showers, but occasional ___ periods.|sunny
+It should become more ___ over the weekend.|settled`],
+['Expressions with take','Vocabulary · p. 43, exercises 6c and 6d','Complete each expression in its original context. Watch for different meanings of take off and take out.',`I take ___ my dad. We’re both sports-mad.|after
+I think it’s because I love taking ___. I love the adrenaline rush.|risks
+I think more and more people are taking ___ in extreme sports.|part
+My neighbour takes ___ my son while I’m at work.|care of
+You should take ___ that job offer. It’s a great opportunity.|advantage of
+The concert will take ___ on 6th March.|place
+You don’t need to hurry. Take ___.|your time
+As regards evaluation, coursework is taken ___, as well as exam results.|into account
+Take ___ my brother. He’s just being annoying.|no notice of
+The dog looked so hungry that I took ___ it, and gave it some of my food.|pity on
+Take your jacket ___. It’s hot in here.|off
+The flight will take ___ in about 20 minutes.|off
+I’d love to take ___ snowboarding. It sounds really exciting.|up
+My boyfriend’s little sister has really taken ___ me. She always wants to play with me.|to
+I don’t know why Mum has suddenly taken ___ the neighbours. She always used to like them.|against
+Jonas is taking me ___ for dinner tonight. He’s booked a great new restaurant.|out
+Please take the rubbish ___. It’s beginning to smell.|out`],
+['Reading & writing','Vocabulary Bank · p. 156','Use the forecast to find evidence, then answer the seasonal-weather prompt from the book.',`What will make driving dangerous?|icy roads
+When should the fog clear?|by midday
+Where will there be clear skies?|the south of England and the Midlands`]];
+const passage='In the north of England and Scotland it will be very cold, with strong winds and heavy rain. There will also be thick fog in the hills and near the coast, though it should clear by midday. Driving will be dangerous as the roads will be icy. However, the south of England and the Midlands will have clear skies and it will be bright and sunny, though the temperature will still be quite low. Over the next few days the weather will be changeable, with some showers, but occasional sunny periods. It should become more settled over the weekend.';
+const bank=topics.map(t=>t[3].split('\n').map(s=>s.split('|')));let state={};try{state=JSON.parse(localStorage.getItem('english-exam2-v1'))||{}}catch{};function save(){try{localStorage.setItem('english-exam2-v1',JSON.stringify(state))}catch{}}
+let topic=0,queue=[],pos=0,done=false;const panel=document.querySelector('#panel');const el=id=>document.getElementById(id);
+function start(t,review=false){topic=t;pos=0;queue=bank[t].map((_,i)=>i).filter(i=>!review||state[t+'-'+i]==='retry');show()}
+function show(){done=false;const t=topics[topic],idx=queue[pos],key=topic+'-'+idx;
+document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===topic));
+const count=bank[topic].filter((_,i)=>state[topic+'-'+i]==='ok').length;
+panel.innerHTML='<small>'+t[1]+'</small><h2>'+t[0]+'</h2><details><summary>Study notes</summary>'+t[2]+'</details>'+(topic===5?'<p>'+passage+'</p>':'')+'<article id="activity"></article><small>'+count+' / '+bank[topic].length+' practised correctly</small>';
+const a=el('activity');if(idx===undefined){a.innerHTML='<h2>Practice complete</h2><button id="again">Practise again</button> <button id="retry">Review missed items</button>';el('again').onclick=()=>start(topic);el('retry').disabled=!bank[topic].some((_,i)=>state[topic+'-'+i]==='retry');el('retry').onclick=()=>start(topic,true)}
+else{let [q,answer,other]=bank[topic][idx];a.innerHTML='<small>Practice '+(pos+1)+' of '+queue.length+'</small><p id="prompt"></p><form id="form"></form><p id="feedback" role="status"></p><button id="next">Skip for review →</button>';el('prompt').textContent=q;const f=el('form');
+function mark(ok,reveal=false){if(done)return;done=true;state[key]=ok?'ok':'retry';save();el('feedback').textContent=(ok?'Correct. ':reveal?'Book answer: ':'Review this one. ')+answer;el('next').textContent='Continue →';f.querySelectorAll('input,button').forEach(b=>b.disabled=true);el('next').focus()}
+if(other){(idx%3?[other,answer]:[answer,other]).forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.onclick=()=>mark(v===answer);f.append(b,' ')})}
+else{f.innerHTML='<label for="response">'+(topic===5?'Answer in a few words':'Type the missing word or words')+'</label><input id="response" autocomplete="off" autocapitalize="off"><button class="primary">Check answer</button> <button type="button" id="reveal">Show book answer</button>';el('reveal').onclick=()=>mark(false,true);f.onsubmit=e=>{e.preventDefault();const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/^'ll /,'will ').replace(/won’t|won\x27t/g,'will not').replace(/[.!?]$/,'').replace(/\s+/g,' ').trim();let v=norm(el('response').value);if(!v)return;let allowed=[answer,...(topic===5?[['the roads will be icy','icy roads','the icy roads'],['midday','at midday'],['south of england and the midlands']][idx]:[])];mark(allowed.some(s=>norm(s)===v))}}
+el('next').onclick=()=>{if(!done){state[key]='retry';save()}pos++;show()}}
+if(topic===5){panel.insertAdjacentHTML('beforeend','<article><small>Writing · p. 156 activation</small><h2>What kind of weather do you associate with the different seasons where you live?</h2><label for="draft">Your response</label><textarea id="draft"></textarea><small>Self-check</small><label><input type="checkbox" id="season">I described weather across different seasons.</label><label><input type="checkbox" id="words">I checked my weather expressions against page 156.</label></article>');el('draft').value=state.draft||'';el('draft').oninput=e=>{state.draft=e.target.value;save()};for(const id of ['season','words']){el(id).checked=!!state[id];el(id).onchange=e=>{state[id]=e.target.checked;save()}}}}
+topics.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t[0];b.onclick=()=>start(i);el('tabs').append(b)});start(0);
+</script></html>
