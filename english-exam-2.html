@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>English · Language exam 2 | Lernsalon</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf5e9;color:#263b39;font:17px/1.5 system-ui,sans-serif}header,main{max-width:900px;margin:auto;padding:22px}header{border-top:10px solid #92d6bd}a{color:#235c53}h1,h2{font-family:Georgia,serif;line-height:1.12}h1{font-size:clamp(36px,7vw,64px);margin:22px 0 8px}nav{display:flex;flex-wrap:wrap;gap:8px}button,input,textarea{font:inherit;border-radius:9px;padding:10px 14px;border:1px solid #758b83}button{background:#fff;cursor:pointer;color:#23473f}button[aria-pressed=true],.primary{background:#234e45;color:white}article{margin:18px 0;padding:clamp(16px,4vw,36px);border-radius:18px;background:white;border:1px solid #d6ddd3}small{font-weight:650;color:#546963}input,textarea{width:100%;margin:12px 0}textarea{min-height:145px}#prompt{font:24px/1.45 Georgia,serif}#feedback{font-weight:600}details{padding:12px;background:#e3f2e9;border-radius:10px;margin-top:14px}button:focus-visible,a:focus-visible{outline:3px solid #b45076}label{display:block}label input[type=checkbox]{width:auto}hr{border:0;border-top:1px solid #ddd}
-</style><header><a href="index.html">← Elias Lernsalon</a><h1>English language lab</h1><p>Language exam 2 · Grammar, weather and expressions with <i>take</i></p><nav id="tabs" aria-label="Practice topics"></nav></header><main><div id="panel"></div></main><script>
+#mission{background:#234e45;color:white;border-radius:16px;padding:16px 20px;margin-bottom:20px}#mission strong{display:block;font:24px Georgia,serif}progress{accent-color:#ecbb68;width:min(100%,330px);display:block;margin:9px 0}#mission span{font-size:15px}.star{color:#ffdc8b}</style><header><a href="index.html">← Elias Lernsalon</a><h1>English language lab</h1><p>Language exam 2 · Grammar, weather and expressions with <i>take</i></p><nav id="tabs" aria-label="Practice topics"></nav></header><main><section id="mission" aria-label="Study progress"></section><div id="panel"></div></main><script>
 const topics=[
 ['Future forms','Grammar Bank 4A · p. 138 and class notes','Use will have + past participle for something completed by a future point. Use will be + verb-ing for an action in progress at a future time, or an arrangement already decided. For negatives, use won’t. In questions, place will before the subject.',`The flight to Geneva takes off at 9.00 and lands at 10.30. At 10.00 they ___ to Geneva. (fly)|will be flying
 I usually save €200 a month. By the end of the year, I ___ €2,400. (save)|will have saved
@@ -94,14 +94,31 @@ Where will there be clear skies?|the south of England and the Midlands`]];
 const passage='In the north of England and Scotland it will be very cold, with strong winds and heavy rain. There will also be thick fog in the hills and near the coast, though it should clear by midday. Driving will be dangerous as the roads will be icy. However, the south of England and the Midlands will have clear skies and it will be bright and sunny, though the temperature will still be quite low. Over the next few days the weather will be changeable, with some showers, but occasional sunny periods. It should become more settled over the weekend.';
 const bank=topics.map(t=>t[3].split('\n').map(s=>s.split('|')));let state={};try{state=JSON.parse(localStorage.getItem('english-exam2-v1'))||{}}catch{};function save(){try{localStorage.setItem('english-exam2-v1',JSON.stringify(state))}catch{}}
 let topic=0,queue=[],pos=0,done=false;const panel=document.querySelector('#panel');const el=id=>document.getElementById(id);
-function start(t,review=false){topic=t;pos=0;queue=bank[t].map((_,i)=>i).filter(i=>!review||state[t+'-'+i]==='retry');show()}
-function show(){done=false;const t=topics[topic],idx=queue[pos],key=topic+'-'+idx;
+state.stars ||= {};
+bank.forEach((rows,t)=>rows.forEach((_,i)=>{const k=t+'-'+i;if(state[k]==='ok')state.stars[k]=true}));
+let roundCorrect=0,roundRecovered=0;
+function start(t,review=false){
+  topic=t;pos=0;roundCorrect=0;roundRecovered=0;
+  const ids=bank[t].map((_,i)=>i);
+  const status=i=>state[t+'-'+i];
+  const fresh=ids.filter(i=>!status(i)), missed=ids.filter(i=>status(i)==='retry');
+  const practice=review?missed:[...fresh,...missed];
+  if(!practice.length&&!review){const offset=state['offset'+t]||0;practice.push(...ids.slice(offset),...ids.slice(0,offset));state['offset'+t]=(offset+5)%ids.length;save()}
+  queue=practice.slice(0,5);show()
+}
+function mission(){
+  const today=new Date().toLocaleDateString('en-CA');
+  if(state.day!==today){state.day=today;state.today={}}
+  const n=Object.keys(state.today).length,stars=Object.keys(state.stars).length;
+  el('mission').innerHTML='<strong>'+(n>=5?'Daily goal complete!':'Today’s goal · Get five right')+'</strong><progress aria-label="Daily progress" max="5" value="'+Math.min(5,n)+'"></progress><span>'+n+' different answers correct today · <b class="star">★ '+stars+'</b> / 88 stars collected</span>';
+}
+function show(){mission();done=false;const t=topics[topic],idx=queue[pos],key=topic+'-'+idx;
 document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===topic));
 const count=bank[topic].filter((_,i)=>state[topic+'-'+i]==='ok').length;
 panel.innerHTML='<small>'+t[1]+'</small><h2>'+t[0]+'</h2><details><summary>Study notes</summary>'+t[2]+'</details>'+(topic===5?'<p>'+passage+'</p>':'')+'<article id="activity"></article><small>'+count+' / '+bank[topic].length+' practised correctly</small>';
-const a=el('activity');if(idx===undefined){a.innerHTML='<h2>Practice complete</h2><button id="again">Practise again</button> <button id="retry">Review missed items</button>';el('again').onclick=()=>start(topic);el('retry').disabled=!bank[topic].some((_,i)=>state[topic+'-'+i]==='retry');el('retry').onclick=()=>start(topic,true)}
+const a=el('activity');if(idx===undefined){a.innerHTML='<h2>Practice complete</h2><button id="again">Practise again</button> <button id="retry">Review missed items</button>';a.querySelector('h2').textContent='Round complete · '+roundCorrect+' / '+queue.length+' correct';if(roundRecovered)a.querySelector('h2').insertAdjacentHTML('afterend','<p>You corrected '+roundRecovered+' earlier '+(roundRecovered===1?'mistake':'mistakes')+'.</p>');el('again').textContent='Start next round →';el('again').onclick=()=>start(topic);el('retry').disabled=!bank[topic].some((_,i)=>state[topic+'-'+i]==='retry');el('retry').onclick=()=>start(topic,true)}
 else{let [q,answer,other]=bank[topic][idx];a.innerHTML='<small>Practice '+(pos+1)+' of '+queue.length+'</small><p id="prompt"></p><form id="form"></form><p id="feedback" role="status"></p><button id="next">Skip for review →</button>';el('prompt').textContent=q;const f=el('form');
-function mark(ok,reveal=false){if(done)return;done=true;state[key]=ok?'ok':'retry';save();el('feedback').textContent=(ok?'Correct. ':reveal?'Book answer: ':'Review this one. ')+answer;el('next').textContent='Continue →';f.querySelectorAll('input,button').forEach(b=>b.disabled=true);el('next').focus()}
+function mark(ok,reveal=false){if(done)return;done=true;let reward='';if(ok){mission();roundCorrect++;if(state[key]==='retry'){roundRecovered++;reward='Recovered! '}if(!state.stars[key])reward+='★ New star! ';state.stars[key]=true;state.today[key]=true}state[key]=ok?'ok':'retry';save();mission();el('feedback').textContent=reward+(ok?'Correct. ':reveal?'Book answer: ':'Review this one. ')+answer;el('next').textContent='Continue →';f.querySelectorAll('input,button').forEach(b=>b.disabled=true);el('next').focus()}
 if(other){(idx%3?[other,answer]:[answer,other]).forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.onclick=()=>mark(v===answer);f.append(b,' ')})}
 else{f.innerHTML='<label for="response">'+(topic===5?'Answer in a few words':'Type the missing word or words')+'</label><input id="response" autocomplete="off" autocapitalize="off"><button class="primary">Check answer</button> <button type="button" id="reveal">Show book answer</button>';el('reveal').onclick=()=>mark(false,true);f.onsubmit=e=>{e.preventDefault();const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/^'ll /,'will ').replace(/won’t|won\x27t/g,'will not').replace(/[.!?]$/,'').replace(/\s+/g,' ').trim();let v=norm(el('response').value);if(!v)return;let allowed=[answer,...(topic===5?[['the roads will be icy','icy roads','the icy roads'],['midday','at midday'],['south of england and the midlands']][idx]:[])];mark(allowed.some(s=>norm(s)===v))}}
 el('next').onclick=()=>{if(!done){state[key]='retry';save()}pos++;show()}}
